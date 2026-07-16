@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人主页</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #fafafa;
+    color: #333;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 40%, #48dbfb 70%, #a29bfe 100%);
+    background-size: 400% 400%;
+    animation: heroGradient 12s ease infinite;
+    padding: 100px 24px 80px;
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    color: #fff;
+  }
+  @keyframes heroGradient {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .hero-avatar {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.25);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 48px;
+    backdrop-filter: blur(6px);
+    border: 3px solid rgba(255,255,255,.4);
+  }
+
+  .hero h1 { font-size: 42px; letter-spacing: 2px; margin-bottom: 8px; }
+  .hero .tagline { font-size: 18px; opacity: .9; font-weight: 300; }
+
+  /* ── Section shared ── */
+  section { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
+
+  .section-title {
+    font-size: 26px; font-weight: 700; margin-bottom: 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 2px;
+    background: linear-gradient(90deg, #ff6b6b, transparent);
+  }
+
+  /* ── About ── */
+  .about-card {
+    background: #fff; border-radius: 16px; padding: 36px 32px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.06);
+    display: flex; gap: 28px; align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .about-card .emoji-list { font-size: 15px; display: flex; flex-direction: column; gap: 14px; flex: 1; min-width: 240px; }
+  .about-card .emoji-list span { margin-right: 10px; }
+
+  .about-highlight {
+    flex: 1; min-width: 200px;
+    background: linear-gradient(135deg, #fff5f5, #fff9f0);
+    border-radius: 12px; padding: 20px 24px;
+    text-align: center;
+  }
+  .about-highlight .number { font-size: 36px; font-weight: 800; color: #ff6b6b; }
+  .about-highlight .label { font-size: 13px; color: #999; margin-top: 4px; }
+
+  /* ── Interests ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    background: #fff; border-radius: 24px; padding: 10px 20px;
+    font-size: 14px; font-weight: 500;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .tag:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+  .tag:nth-child(3n+1) { border-bottom: 3px solid #ff6b6b; }
+  .tag:nth-child(3n+2) { border-bottom: 3px solid #48dbfb; }
+  .tag:nth-child(3n+3) { border-bottom: 3px solid #feca57; }
+
+  /* ── Timeline ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 8px; top: 4px; bottom: 4px;
+    width: 2px; background: linear-gradient(180deg, #ff6b6b, #48dbfb, #feca57);
+    border-radius: 1px;
+  }
+  .timeline-item { position: relative; margin-bottom: 28px; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -25px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #ff6b6b; border: 3px solid #fff;
+    box-shadow: 0 0 0 2px #ff6b6b;
+  }
+  .timeline-item:nth-child(2)::before  { background: #48dbfb; box-shadow: 0 0 0 2px #48dbfb; }
+  .timeline-item:nth-child(3)::before  { background: #feca57; box-shadow: 0 0 0 2px #feca57; }
+  .timeline-item .year { font-size: 12px; color: #999; font-weight: 600; letter-spacing: 1px; }
+  .timeline-item .desc { font-size: 15px; margin-top: 2px; }
+
+  /* ── Contact ── */
+  .contact-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .contact-btn {
+    flex: 1; min-width: 160px;
+    padding: 14px 20px; border-radius: 12px; text-align: center;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+  .contact-btn.github  { background: #24292e; color: #fff; }
+  .contact-btn.email   { background: #ff6b6b; color: #fff; }
+  .contact-btn.wechat  { background: #07c160; color: #fff; }
+
+  /* ── Footer ── */
+  footer { text-align: center; padding: 40px 24px; font-size: 13px; color: #bbb; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 28px; }
+    .hero { padding: 72px 16px 64px; }
+    section { padding: 40px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ Hero ═══ -->
+<header class="hero">
+  <img class="hero-avatar" src="avatar.jpg" style="object-fit: cover;">
+  <h1>你好，我是 [邱斌荣]</h1>
+  <p class="tagline">✨ 2026 届高中毕业生 · 即将开启大学新篇章 ✨</p>
+</header>
+
+<!-- ═══ 自我介绍 ═══ -->
+<section>
+  <h2 class="section-title">🙋 关于我</h2>
+  <div class="about-card">
+    <div class="emoji-list">
+      <div><span>🎂</span> 生日：2007 年</div>
+      <div><span>📍</span> 坐标：[福建龙岩]</div>
+      <div><span>🎓</span> 状态：高中刚毕业，等待大学生活</div>
+      <div><span>💬</span> 座右铭：「得之我幸 失之我命」</div>
+    </div>
+    <div class="about-highlight">
+      <div class="number">18</div>
+      <div class="label">岁的夏天 ☀️</div>
+    </div>
+  </div>
+
+  <p style="margin-top:28px; font-size:15px; color:#555; text-align:center;">
+    嗨！我是一个刚刚结束高中生活的毕业生。喜欢探索新事物，对世界充满好奇。<br>
+    这个夏天，我想认识更多有趣的人，一起聊聊梦想、爱好和未来。
+  </p>
+</section>
+
+<!-- ═══ 时间线 ═══ -->
+<section>
+  <h2 class="section-title">📖 我的旅程</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="year">2023 — 2026</div>
+      <div class="desc">高中三年 · 努力学习，也交到了最好的朋友</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">2026 年 6 月</div>
+      <div class="desc">高考结束 · 一个阶段的终点，也是新的起点 🎉</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">未来 · 待书写</div>
+      <div class="desc">大学 · 期待遇见更广阔的世界</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 兴趣爱好 ═══ -->
+<section>
+  <h2 class="section-title">💡 兴趣爱好</h2>
+  <div class="tags">
+    <span class="tag">📚 阅读</span>
+    <span class="tag">🎵 音乐</span>
+    <span class="tag">🏀 篮球</span>
+    <span class="tag">🎮 游戏</span>
+    <span class="tag">📷 摄影</span>
+    <span class="tag">💻 编程入门</span>
+    <span class="tag">🎬 看电影</span>
+    <span class="tag">✈️ 旅行</span>
+    <span class="tag">🍰 美食</span>
+  </div>
+</section>
+
+<!-- ═══ 联系 ═══ -->
+<section>
+  <h2 class="section-title">📬 联系我</h2>
+  <div class="contact-row">
+    <a class="contact-btn github" href="https://github.com/5431-lq" target="_blank">🐙 GitHub</a>
+    <a class="contact-btn email" href="mailto:qbr20071127@qq.com">📧 发邮件</a>
+    <a class="contact-btn wechat" href="javascript:void(0)" onclick="copyWechat()">💬 复制微信号</a>
+  </div>
+</section>
+
+<footer>Made with ❤️ · 邱斌荣 · 2026</footer>
+
+<div id="toast" style="
+  position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
+  background: #333; color: #fff; padding: 12px 28px; border-radius: 24px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .3s;
+  z-index: 999;
+"></div>
+
+<script>
+function copyWechat() {
+  navigator.clipboard.writeText('qbr71127').then(() => {
+    var t = document.getElementById('toast');
+    t.textContent = '✅ 微信号 qbr71127 已复制，去微信粘贴添加好友吧';
+    t.style.opacity = '1';
+    setTimeout(function(){ t.style.opacity = '0'; }, 2500);
+  });
+}
+</script>
+
+</body>
+</html>
