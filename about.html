@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABOUT ME</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold:  #c9a45b;
+    --dark:  #1a1a1a;
+    --cream: #f0e6d2;
+    --rust:  #b85c38;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #0d0d0d;
+    color: #ddd;
+    line-height: 1.8;
+  }
+
+  /* ════════════ HERO ════════════ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: url('img/texture4.jpg') center/cover no-repeat;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 1;
+  }
+  .hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: url('img/texture2.jpg') center/cover no-repeat;
+    mix-blend-mode: overlay;
+    opacity: .4; z-index: 2;
+  }
+
+  .hero-content {
+    position: relative; z-index: 3;
+    text-align: center;
+    padding: 40px 24px;
+    max-width: 800px;
+  }
+  .hero-avatar {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(201,164,91,.5);
+    box-shadow: 0 0 40px rgba(201,164,91,.25);
+    margin-bottom: 28px;
+  }
+  .hero-content .badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 24px;
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,.3);
+  }
+  .hero-content h1 {
+    font-size: clamp(52px, 10vw, 96px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    text-shadow: 0 0 80px rgba(201,164,91,.4);
+  }
+  .hero-content h1 .accent { color: var(--gold); }
+  .hero-content .subtitle {
+    font-size: 18px;
+    color: #ccc;
+    font-weight: 300;
+    letter-spacing: 2px;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 4px;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* ════════════ ABOUT SECTION ════════════ */
+  .about-section {
+    position: relative;
+    padding: 120px 24px;
+    background: url('img/texture3.jpg') center/cover no-repeat;
+    background-attachment: fixed;
+  }
+  .about-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(10,8,6,.85);
+  }
+  .about-inner {
+    position: relative; z-index: 1;
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 40px; align-items: start;
+  }
+  @media (max-width: 700px) { .about-inner { grid-template-columns: 1fr; } }
+
+  .about-text h2 {
+    font-size: 14px; letter-spacing: 6px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .about-text .big-line {
+    font-size: 42px; font-weight: 700; color: #fff;
+    line-height: 1.2; margin-bottom: 28px;
+  }
+  .about-text .desc { font-size: 15px; color: #bbb; margin-bottom: 32px; }
+
+  .stat-cards { display: flex; flex-wrap: wrap; gap: 16px; }
+  .stat-card {
+    flex: 1; min-width: 100px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    padding: 20px 16px; text-align: center;
+  }
+  .stat-card .num { font-size: 32px; font-weight: 900; color: var(--gold); }
+  .stat-card .lbl { font-size: 11px; color: #777; letter-spacing: 2px; margin-top: 4px; }
+
+  /* ════════════ IMAGE COLLAGE ════════════ */
+  .collage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 12px;
+  }
+  .collage .img-box {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+  .collage .img-box img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(.7) contrast(1.2);
+    transition: filter .5s, transform .5s;
+  }
+  .collage .img-box:hover img { filter: brightness(.9) contrast(1); transform: scale(1.05); }
+  .collage .img-box:nth-child(1) { grid-row: span 2; aspect-ratio: 3/4; }
+  .collage .img-box .label-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 16px; font-size: 11px; letter-spacing: 3px;
+    color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.7));
+  }
+
+  /* ════════════ QUOTE ════════════ */
+  .quote-strip {
+    position: relative;
+    padding: 100px 24px;
+    text-align: center;
+    background: url('img/texture1.jpg') center/cover no-repeat;
+    background-attachment: fixed;
+  }
+  .quote-strip::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(0,0,0,.65);
+  }
+  .quote-strip .quote-inner {
+    position: relative; z-index: 1;
+    max-width: 700px; margin: 0 auto;
+  }
+  .quote-strip blockquote {
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 300; color: var(--cream);
+    font-style: italic; line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .quote-strip .author { color: var(--gold); font-size: 13px; letter-spacing: 4px; }
+
+  /* ════════════ TIMELINE ════════════ */
+  .timeline-section {
+    padding: 120px 24px;
+    background: #0d0d0d;
+    position: relative;
+  }
+  .timeline-section .sec-label {
+    text-align: center; font-size: 13px; letter-spacing: 6px;
+    color: var(--gold); margin-bottom: 60px;
+  }
+  .tl { max-width: 600px; margin: 0 auto; position: relative; }
+  .tl::before {
+    content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(180deg, transparent, var(--gold), transparent);
+  }
+  @media (max-width: 600px) { .tl::before { left: 20px; } }
+
+  .tl-item {
+    position: relative; margin-bottom: 52px;
+    display: flex; align-items: flex-start;
+  }
+  .tl-item:nth-child(odd) { flex-direction: row; }
+  .tl-item:nth-child(even) { flex-direction: row-reverse; }
+  @media (max-width: 600px) {
+    .tl-item,.tl-item:nth-child(even) { flex-direction: row; }
+  }
+
+  .tl-dot {
+    position: absolute; left: 50%; top: 8px;
+    transform: translateX(-50%);
+    width: 14px; height: 14px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: #0d0d0d;
+    z-index: 2;
+  }
+  @media (max-width: 600px) { .tl-dot { left: 20px; } }
+
+  .tl-card {
+    width: 44%;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.06);
+    padding: 24px;
+    position: relative;
+  }
+  @media (max-width: 600px) {
+    .tl-card { width: calc(100% - 50px); margin-left: 50px; }
+  }
+  .tl-card .yr {
+    font-size: 12px; letter-spacing: 4px; color: var(--gold); margin-bottom: 8px;
+  }
+  .tl-card .tx { font-size: 15px; color: #ccc; }
+
+  /* ════════════ TAGS ════════════ */
+  .tags-section {
+    padding: 80px 24px 120px;
+    background: #0d0d0d;
+    text-align: center;
+  }
+  .tags-cloud { max-width: 650px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .tag-pill {
+    padding: 10px 24px;
+    border: 1px solid rgba(255,255,255,.12);
+    font-size: 13px; letter-spacing: 1px;
+    color: #aaa;
+    transition: all .35s;
+    cursor: default;
+  }
+  .tag-pill:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 24px rgba(201,164,91,.15);
+    transform: translateY(-3px);
+  }
+
+  /* ════════════ CONTACT ════════════ */
+  .contact-section {
+    position: relative;
+    padding: 120px 24px;
+    background: url('img/texture2.jpg') center/cover no-repeat;
+    background-attachment: fixed;
+  }
+  .contact-section::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(8,6,4,.8);
+  }
+  .contact-inner {
+    position: relative; z-index: 1;
+    max-width: 500px; margin: 0 auto; text-align: center;
+  }
+  .contact-inner h2 {
+    font-size: 13px; letter-spacing: 6px; color: var(--gold);
+    margin-bottom: 40px;
+  }
+  .contact-row { display: flex; flex-direction: column; gap: 14px; }
+  .contact-link {
+    display: block; padding: 16px 24px;
+    border: 1px solid rgba(255,255,255,.15);
+    color: #ccc; text-decoration: none;
+    font-size: 14px; letter-spacing: 2px;
+    transition: all .35s;
+    cursor: pointer;
+  }
+  .contact-link:hover {
+    border-color: var(--gold);
+    background: rgba(201,164,91,.08);
+    color: #fff;
+  }
+  .contact-link.email:hover { border-color: #e74c3c; background: rgba(231,76,60,.08); }
+  .contact-link.wechat:hover { border-color: #07c160; background: rgba(7,193,96,.08); }
+  .contact-link.github:hover { border-color: #888; background: rgba(255,255,255,.06); }
+
+  /* ════════════ FOOTER ════════════ */
+  footer {
+    text-align: center; padding: 40px 24px;
+    background: #080808;
+    font-size: 12px; color: #444; letter-spacing: 3px;
+  }
+
+  /* ════════════ TOAST ════════════ */
+  #toast {
+    position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
+    background: #222; color: var(--gold); padding: 12px 28px;
+    border: 1px solid var(--gold);
+    font-size: 13px; letter-spacing: 2px;
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-content">
+    <img class="hero-avatar" src="img/avatar2.jpg" alt="头像">
+    <div class="badge">2026 · GRADUATE</div>
+    <h1>谢<span class="accent">明</span>辛</h1>
+    <p class="subtitle">探索世界 · 忠于自己</p>
+  </div>
+  <div class="hero-scroll">▼ SCROLL</div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="about-section">
+  <div class="about-inner">
+    <div class="about-text">
+      <h2>// 关于我</h2>
+      <div class="big-line">十八岁，<br>刚刚好的年纪。</div>
+      <p class="desc">
+        2008 年生于福建龙岩，2026 年夏天从高中毕业。喜欢在夜晚听歌、在假期旅行。
+        相信「填满空壳的意义由我自己定义」，对即将到来的大学生活充满期待。
+      </p>
+      <div class="stat-cards">
+        <div class="stat-card"><div class="num">18</div><div class="lbl">岁</div></div>
+        <div class="stat-card"><div class="num">2008</div><div class="lbl">出生</div></div>
+        <div class="stat-card"><div class="num">🎤</div><div class="lbl">周深</div></div>
+        <div class="stat-card"><div class="num">🎓</div><div class="lbl">新起点</div></div>
+      </div>
+    </div>
+
+    <div class="collage">
+      <div class="img-box">
+        <img src="img/texture1.jpg" alt="">
+        <div class="label-overlay">HAPPY</div>
+      </div>
+      <div class="img-box">
+        <img src="img/texture2.jpg" alt="">
+      </div>
+      <div class="img-box">
+        <img src="img/texture3.jpg" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ QUOTE ═══════ -->
+<section class="quote-strip">
+  <div class="quote-inner">
+    <blockquote>"填满空壳的意义由我自己定义。<br>顺其自然，活在当下。"</blockquote>
+    <div class="author">—— 我的座右铭</div>
+  </div>
+</section>
+
+<!-- ═══════ TIMELINE ═══════ -->
+<section class="timeline-section">
+  <div class="sec-label">// 旅程</div>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="yr">2023 — 2026</div>
+        <div class="tx">高中三年 · 努力学习，也交到了最好的朋友</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="yr">2026 / 06</div>
+        <div class="tx">高考结束 · 一个阶段的终点，也是新的起点</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="yr">未来 · ??</div>
+        <div class="tx">大学 · 期待遇见更广阔的世界</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ INTERESTS ═══════ -->
+<section class="tags-section">
+  <div class="sec-label">// 兴趣爱好</div>
+  <div class="tags-cloud">
+    <span class="tag-pill">📚 阅读</span>
+    <span class="tag-pill">🎵 音乐</span>
+    <span class="tag-pill">🎤 周深</span>
+    <span class="tag-pill">🎮 游戏</span>
+    <span class="tag-pill">📷 摄影</span>
+    <span class="tag-pill">💻 编程入门</span>
+    <span class="tag-pill">🎬 看电影</span>
+    <span class="tag-pill">✈️ 旅行</span>
+    <span class="tag-pill">🍰 美食</span>
+    <span class="tag-pill">🎧 说唱</span>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section class="contact-section">
+  <div class="contact-inner">
+    <h2>// 联系我</h2>
+    <div class="contact-row">
+      <a class="contact-link email" href="mailto:2716341381@qq.com">📧 2716341381@qq.com</a>
+      <a class="contact-link wechat" href="javascript:void(0)" onclick="copyWechat()">💬 微信：Zshenx0929</a>
+      <a class="contact-link github" href="https://github.com/5431-lq" target="_blank">🐙 GitHub：5431-lq</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 谢明辛 · MADE WITH PASSION</footer>
+
+<div id="toast"></div>
+
+<script>
+function copyWechat() {
+  navigator.clipboard.writeText('Zshenx0929').then(() => {
+    var t = document.getElementById('toast');
+    t.textContent = '✅ 微信号 Zshenx0929 已复制，去微信粘贴添加好友吧';
+    t.style.opacity = '1';
+    setTimeout(function(){ t.style.opacity = '0'; }, 2500);
+  });
+}
+</script>
+
+</body>
+</html>
